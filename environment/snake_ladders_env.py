@@ -16,7 +16,7 @@ class SnakesAndLaddersEnv:
         ladders (dict): A dictionary mapping the start of a ladder to its end.
         player_position (int): The current position of the player on the board.
     """
-    def __init__(self, board_size=100):
+    def __init__(self, board_size: int = 100) -> None:
         """
         Initializes the Snakes and Ladders environment.
 
@@ -29,7 +29,7 @@ class SnakesAndLaddersEnv:
         self.ladders = {1: 38, 4: 14, 9: 31, 21: 42, 28: 84, 36: 44, 51: 67, 71: 91, 80: 100}
         self.player_position = 1
 
-    def reset(self):
+    def reset(self) -> int:
         """
         Resets the environment to the starting state.
 
@@ -41,7 +41,7 @@ class SnakesAndLaddersEnv:
         self.player_position = 1
         return self.player_position
 
-    def step(self, action):
+    def step(self, action: int) -> tuple[int, int, bool, dict]:
         """
         Executes a single step in the environment based on the given action.
 
@@ -98,7 +98,7 @@ class SnakesAndLaddersEnv:
 
         return self.player_position, reward, done, info
 
-    def render(self, action, old_pos, new_pos, reward, info):
+    def render(self, action: int, old_pos: int, new_pos: int, reward: int, info: dict) -> None:
         """
         Prints a human-readable representation of the last step taken.
 

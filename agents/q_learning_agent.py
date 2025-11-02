@@ -20,7 +20,7 @@ class QLearningAgent:
         epsilon (float): The exploration rate, determining the probability
                          of choosing a random action.
     """
-    def __init__(self, state_space_size, action_space_size, alpha=0.1, gamma=0.9, epsilon=0.1):
+    def __init__(self, state_space_size: int, action_space_size: int, alpha: float = 0.1, gamma: float = 0.9, epsilon: float = 0.1) -> None:
         """
         Initializes the QLearningAgent.
 
@@ -36,7 +36,7 @@ class QLearningAgent:
         self.gamma = gamma
         self.epsilon = epsilon
 
-    def choose_action(self, state):
+    def choose_action(self, state: int) -> int:
         """
         Selects an action for the given state using an epsilon-greedy policy.
 
@@ -57,7 +57,7 @@ class QLearningAgent:
             # Exploit: choose the best known action
             return np.argmax(self.q_table[state, :])
 
-    def update_q(self, state, action, reward, next_state):
+    def update_q(self, state: int, action: int, reward: int, next_state: int) -> None:
         """
         Updates the Q-value for a given state-action pair using the Q-learning rule.
 
@@ -76,7 +76,7 @@ class QLearningAgent:
         td_error = td_target - self.q_table[state, action]
         self.q_table[state, action] += self.alpha * td_error
 
-    def get_q_table(self):
+    def get_q_table(self) -> np.ndarray:
         """
         Returns the current Q-table of the agent.
 

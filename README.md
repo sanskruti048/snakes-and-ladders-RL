@@ -1,9 +1,8 @@
-
-# Snakes & Ladders with Reinforcement Learning
+# 🐍🪜 Snakes & Ladders with Reinforcement Learning
 
 This project implements a Q-learning agent that learns to play the classic game of Snakes and Ladders. The goal is to demonstrate a simple application of reinforcement learning in a discrete and deterministic environment.
 
-## Project Overview
+## 🔎Project Overview
 
 The Snakes and Ladders game is modeled as a Markov Decision Process (MDP):
 
@@ -14,53 +13,68 @@ The Snakes and Ladders game is modeled as a Markov Decision Process (MDP):
     *   -1 for each step taken.
     *   +5 for landing on a ladder.
     *   -5 for landing on a snake.
-*   **Transitions:** The agent moves from one state to another based on the dice roll and the presence of snakes or ladders.
 
 The Q-learning agent learns an optimal policy by interacting with the environment and updating its Q-table, which represents the expected future rewards for taking a certain action in a certain state.
 
-## Installation
+## 📁Folder Structure
 
-1.  Clone the repository:
-    ```bash
-    git clone <your-repository-url>
-    ```
-2.  Navigate to the project directory:
-    ```bash
-    cd snakes-and-ladders-rl
-    ```
-3.  Create and activate a virtual environment:
-    ```bash
-    python -m venv venv
-    source venv/bin/activate  # On Windows, use `venv\Scripts\activate`
-    ```
-4.  Install the required dependencies:
-    ```bash
-    pip install -r requirements.txt
-    ```
-    *(Note: We will create the `requirements.txt` file in a later step.)*
-
-## How to Train and Test
-
-To train the agent, run the `train.py` script:
-
-```bash
-python train.py
+```
+snakes_and_ladders_RL/
+├── agents/
+│   └── q_learning_agent.py
+├── environment/
+│   └── snake_ladders_env.py
+├── training/
+│   ├── train_agent.py
+│   └── evaluate_agent.py
+├── utils/
+│   └── plotting.py
+├── results/
+│   ├── training_progress.png
+│   ├── learning_curve.png
+│   ├── success_rate.png
+│   ├── q_table.pkl
+│   └── logs/
+│       └── evaluation_metrics.txt
+├── main.py
+├── demo.ipynb
+├── requirements.txt
+└── README.md
 ```
 
-This will start the training process and save the learning curve plots to the `results/` directory.
+## ⚙️How to Run Training and Evaluation
 
-## Example Graphs and Results
+1.  **Installation**
 
-After training, the `results/` directory will contain the following plots:
+    Clone the repository and install the required dependencies:
+    ```bash
+    git clone <your-repository-url>
+    cd snakes-and-ladders-rl
+    pip install -r requirements.txt
+    ```
 
-**Learning Curve: Moving Average of Rewards**
+2.  **Training**
 
-![Moving Average of Rewards](results/learning_curve.png)
+    To train the agent, run the `main.py` script:
+    ```bash
+    python main.py
+    ```
+    This will start the training process, save the trained Q-table to `results/q_table.pkl`, and generate the training plots in the `results/` directory.
 
-This plot shows the moving average of the rewards per episode. An upward trend indicates that the agent is learning to play the game more efficiently.
+3.  **Evaluation**
 
-**Learning Curve: Moving Average of Moves**
+    To evaluate the trained agent, run the `evaluate_agent.py` script:
+    ```bash
+    python training/evaluate_agent.py
+    ```
+    This will run a number of test episodes and save the evaluation metrics to `results/logs/evaluation_metrics.txt`.
 
-![Moving Average of Moves](results/learning_curve.png)
+## Tech Stack
 
-This plot shows the moving average of the number of moves per episode. A downward trend indicates that the agent is learning to reach the final state in fewer moves.
+*   Python
+*   NumPy
+*   Matplotlib
+
+## RL Algorithm
+
+*   **Q-learning:** A model-free reinforcement learning algorithm that learns a policy by estimating the quality of actions in given states.
