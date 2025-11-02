@@ -3,18 +3,33 @@ import numpy as np
 
 class QLearningAgent:
     """
-    This class implements the Q-learning agent for the Snakes and Ladders game.
+    Implements a Q-learning agent for a discrete state and action space.
+
+    This agent learns an optimal policy by interacting with an environment
+    and updating its Q-table based on the rewards received. The Q-table
+    stores the expected future rewards for taking a certain action in a
+    certain state.
+
+    Attributes:
+        q_table (np.ndarray): The Q-table, a 2D array of size
+                              (state_space_size, action_space_size).
+        alpha (float): The learning rate, determining how much to update the
+                       Q-value from the new information.
+        gamma (float): The discount factor, determining the importance of
+                       future rewards.
+        epsilon (float): The exploration rate, determining the probability
+                         of choosing a random action.
     """
     def __init__(self, state_space_size, action_space_size, alpha=0.1, gamma=0.9, epsilon=0.1):
         """
-        Initializes the Q-learning agent.
+        Initializes the QLearningAgent.
 
         Args:
-            state_space_size (int): The size of the state space.
-            action_space_size (int): The size of the action space.
-            alpha (float): The learning rate.
-            gamma (float): The discount factor.
-            epsilon (float): The exploration rate.
+            state_space_size (int): The number of possible states in the environment.
+            action_space_size (int): The number of possible actions in the environment.
+            alpha (float): The learning rate (0 < alpha <= 1).
+            gamma (float): The discount factor (0 <= gamma <= 1).
+            epsilon (float): The exploration rate (0 <= epsilon <= 1).
         """
         self.q_table = np.zeros((state_space_size, action_space_size))
         self.alpha = alpha
@@ -23,29 +38,39 @@ class QLearningAgent:
 
     def choose_action(self, state):
         """
-        Chooses an action using an epsilon-greedy policy.
+        Selects an action for the given state using an epsilon-greedy policy.
+
+        With probability epsilon, a random action is chosen (exploration).
+        With probability 1-epsilon, the action with the highest Q-value is
+        chosen (exploitation).
 
         Args:
-            state (int): The current state.
+            state (int): The current state of the environment.
 
         Returns:
-            int: The chosen action (as an index, 0-5).
+            int: The index of the chosen action.
         """
         if np.random.rand() < self.epsilon:
-            return np.random.randint(self.q_table.shape[1])  # Explore
+            # Explore: choose a random action
+            return np.random.randint(self.q_table.shape[1])
         else:
-            return np.argmax(self.q_table[state, :])  # Exploit
+            # Exploit: choose the best known action
+            return np.argmax(self.q_table[state, :])
 
     def update_q(self, state, action, reward, next_state):
         """
-        Updates the Q-table using the Q-learning formula.
+        Updates the Q-value for a given state-action pair using the Q-learning rule.
+
+        The Q-value is updated based on the reward received and the maximum
+        Q-value of the next state.
 
         Args:
-            state (int): The current state.
-            action (int): The action taken (as an index, 0-5).
-            reward (int): The reward received.
-            next_state (int): The next state.
+            state (int): The state before the action was taken.
+            action (int): The action that was taken.
+            reward (int): The reward received for taking the action.
+            next_state (int): The state after the action was taken.
         """
+        # Q-learning formula
         best_next_action = np.argmax(self.q_table[next_state, :])
         td_target = reward + self.gamma * self.q_table[next_state, best_next_action]
         td_error = td_target - self.q_table[state, action]
@@ -53,6 +78,9 @@ class QLearningAgent:
 
     def get_q_table(self):
         """
-        Returns the Q-table.
+        Returns the current Q-table of the agent.
+
+        Returns:
+            np.ndarray: The Q-table.
         """
         return self.q_table

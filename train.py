@@ -1,4 +1,4 @@
-
+import os
 import numpy as np
 import matplotlib.pyplot as plt
 from environment import SnakesAndLaddersEnv
@@ -6,10 +6,21 @@ from agent import QLearningAgent
 
 def train(episodes=5000):
     """
-    Trains the Q-learning agent.
+    Orchestrates the training of a Q-learning agent in the Snakes and Ladders environment.
+
+    This function initializes the environment and the agent, then runs the main
+    training loop for a specified number of episodes. It collects metrics
+    during training, prints progress updates, and plots the learning curves
+    at the end.
 
     Args:
-        episodes (int): The number of episodes to train for.
+        episodes (int): The total number of episodes to train the agent for.
+
+    Returns:
+        tuple: A tuple containing:
+            - agent (QLearningAgent): The trained Q-learning agent.
+            - metrics (dict): A dictionary containing training metrics, such as
+                              'moves_per_episode', 'rewards_per_episode', and 'win_count'.
     """
     env = SnakesAndLaddersEnv()
     agent = QLearningAgent(state_space_size=env.board_size + 1, action_space_size=6)
@@ -20,7 +31,7 @@ def train(episodes=5000):
         'win_count': 0
     }
 
-    print("Starting training...")
+    print("Starting Q-learning training...")
     try:
         for episode in range(episodes):
             state = env.reset()
@@ -58,7 +69,15 @@ def train(episodes=5000):
 
 def plot_learning_curves(metrics):
     """
-    Plots the learning curves for the agent.
+    Generates and saves plots of the agent's learning progress.
+
+    This function creates two plots:
+    1. A moving average of the rewards per episode.
+    2. A moving average of the moves per episode.
+    The plots are saved to the 'results/' directory.
+
+    Args:
+        metrics (dict): A dictionary containing the training metrics.
     """
     episodes = len(metrics['moves_per_episode'])
     if episodes < 100:
@@ -75,18 +94,27 @@ def plot_learning_curves(metrics):
     plt.title('Learning Curve: Moving Average of Rewards')
     plt.xlabel('Episodes')
     plt.ylabel('Average Reward (100-episode MA)')
+    plt.grid(True)
 
     plt.subplot(1, 2, 2)
     plt.plot(range(100, len(moving_avg_moves) + 100), moving_avg_moves)
     plt.title('Learning Curve: Moving Average of Moves')
     plt.xlabel('Episodes')
     plt.ylabel('Average Moves (100-episode MA)')
+    plt.grid(True)
 
     plt.tight_layout()
-    plt.savefig('results/learning_curve.png')
-    print("Learning curve plots saved to 'results/learning_curve.png'")
+    
+    results_dir = 'results'
+    if not os.path.exists(results_dir):
+        os.makedirs(results_dir)
+    
+    save_path = os.path.join(results_dir, 'learning_curve.png')
+    plt.savefig(save_path)
+    print(f"Learning curve plots saved to '{save_path}'")
 
 if __name__ == "__main__":
+    # This block allows for running the training process directly from the script.
     trained_agent, training_metrics = train()
     if trained_agent:
         print(f"\nTotal Wins: {training_metrics['win_count']} out of {len(training_metrics['moves_per_episode'])} episodes.")
