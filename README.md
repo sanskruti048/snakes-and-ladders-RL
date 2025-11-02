@@ -127,10 +127,13 @@ snakes_and_ladders_RL/
 │   └── evaluate_agent.py
 ├── utils/
 │   └── plotting.py
+├── visualization/
+│   └── matplotlib_visualizer.py
 ├── results/
 │   ├── q_learning_curve.png
 │   ├── sarsa_learning_curve.png
 │   ├── learning_curve_comparison.png
+│   ├── gameplay_animation.gif
 │   ├── q_table.pkl
 │   ├── sarsa_q_table.pkl
 │   └── logs/
@@ -157,6 +160,14 @@ snakes_and_ladders_RL/
 
 ---
 
+## 🎬 Gameplay Visualization
+
+Here is an example of the trained SARSA agent playing the game:
+
+![Gameplay Animation](results/gameplay_animation.gif)
+
+---
+
 ## 🧠 Key Learnings
 
 - MDP formulation for discrete environments.
@@ -180,23 +191,16 @@ cd snakes-and-ladders-RL
 pip install -r requirements.txt
 ```
 
-3️⃣ **Train Q-Learning Agent**
-```bash
-python training/train_agent.py
-```
+3️⃣ **Train Agents**
 
-4️⃣ **Train SARSA Agent**
-```bash
-python training/train_sarsa.py
-```
+To train the Q-learning and SARSA agents, run the `demo.ipynb` notebook.
 
-5️⃣ **Visualize Results**
+4️⃣ **Visualize Gameplay**
 
-Run:
+To generate an animated GIF of the trained SARSA agent playing the game, run:
 ```bash
-python utils/plotting.py
+python -m visualization.matplotlib_visualizer
 ```
-Or open `demo.ipynb` to visualize both algorithms interactively.
 
 ---
 
