@@ -99,3 +99,28 @@ def plot_success_rate(wins: list, output_path: str = "results/success_rate.png")
         
     plt.savefig(output_path)
     print(f"Success rate plot saved to '{output_path}'")
+
+def plot_learning_curve_comparison(q_learning_rewards: list, sarsa_rewards: list, output_path: str = "results/learning_curve_comparison.png") -> None:
+    """
+    Plots the learning curves of Q-learning and SARSA on the same graph.
+
+    Args:
+        q_learning_rewards (list): A list of rewards for each episode for Q-learning.
+        sarsa_rewards (list): A list of rewards for each episode for SARSA.
+        output_path (str): Path to save the plot.
+    """
+    plt.figure(figsize=(10, 6))
+    plt.plot(q_learning_rewards, label='Q-learning')
+    plt.plot(sarsa_rewards, label='SARSA')
+    plt.title('Q-Learning vs SARSA: Performance Comparison on Snakes & Ladders')
+    plt.xlabel('Episode')
+    plt.ylabel('Reward')
+    plt.legend()
+    plt.grid(True)
+    
+    results_dir = os.path.dirname(output_path)
+    if not os.path.exists(results_dir):
+        os.makedirs(results_dir)
+        
+    plt.savefig(output_path)
+    print(f"Learning curve comparison plot saved to '{output_path}'")

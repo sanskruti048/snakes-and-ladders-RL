@@ -1,0 +1,4 @@
+Evaluation Metrics:
+  - Average steps to reach goal: 8.00
+  - Success rate: 100.00%
+  - Average reward per episode: 113.00
