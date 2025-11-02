@@ -1,29 +1,25 @@
 
 import numpy as np
 
-class Agent:
+class QLearningAgent:
     """
     This class implements the Q-learning agent for the Snakes and Ladders game.
     """
-    def __init__(self, state_space_size, action_space_size, learning_rate=0.1, discount_factor=0.9, exploration_rate=1.0, exploration_decay=0.995, min_exploration_rate=0.01):
+    def __init__(self, state_space_size, action_space_size, alpha=0.1, gamma=0.9, epsilon=0.1):
         """
         Initializes the Q-learning agent.
 
         Args:
             state_space_size (int): The size of the state space.
             action_space_size (int): The size of the action space.
-            learning_rate (float): The learning rate (alpha).
-            discount_factor (float): The discount factor (gamma).
-            exploration_rate (float): The initial exploration rate (epsilon).
-            exploration_decay (float): The decay rate for exploration.
-            min_exploration_rate (float): The minimum exploration rate.
+            alpha (float): The learning rate.
+            gamma (float): The discount factor.
+            epsilon (float): The exploration rate.
         """
         self.q_table = np.zeros((state_space_size, action_space_size))
-        self.learning_rate = learning_rate
-        self.discount_factor = discount_factor
-        self.exploration_rate = exploration_rate
-        self.exploration_decay = exploration_decay
-        self.min_exploration_rate = min_exploration_rate
+        self.alpha = alpha
+        self.gamma = gamma
+        self.epsilon = epsilon
 
     def choose_action(self, state):
         """
@@ -33,33 +29,27 @@ class Agent:
             state (int): The current state.
 
         Returns:
-            int: The chosen action.
+            int: The chosen action (as an index, 0-5).
         """
-        if np.random.rand() < self.exploration_rate:
+        if np.random.rand() < self.epsilon:
             return np.random.randint(self.q_table.shape[1])  # Explore
         else:
             return np.argmax(self.q_table[state, :])  # Exploit
 
-    def update_q_table(self, state, action, reward, next_state):
+    def update_q(self, state, action, reward, next_state):
         """
         Updates the Q-table using the Q-learning formula.
 
         Args:
             state (int): The current state.
-            action (int): The action taken.
+            action (int): The action taken (as an index, 0-5).
             reward (int): The reward received.
             next_state (int): The next state.
         """
         best_next_action = np.argmax(self.q_table[next_state, :])
-        td_target = reward + self.discount_factor * self.q_table[next_state, best_next_action]
+        td_target = reward + self.gamma * self.q_table[next_state, best_next_action]
         td_error = td_target - self.q_table[state, action]
-        self.q_table[state, action] += self.learning_rate * td_error
-
-    def decay_exploration(self):
-        """
-        Decays the exploration rate.
-        """
-        self.exploration_rate = max(self.min_exploration_rate, self.exploration_rate * self.exploration_decay)
+        self.q_table[state, action] += self.alpha * td_error
 
     def get_q_table(self):
         """
